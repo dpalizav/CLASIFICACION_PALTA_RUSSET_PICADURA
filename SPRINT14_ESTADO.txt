@@ -1,0 +1,21 @@
+Sprint 14 - Auditoría de errores y brecha TRAIN-VALIDATION
+Referencia Git local: f72e796
+Último Sprint confirmado publicado: 13, commit f72e796.
+
+Alcance: auditoría sobre resultados existentes. No se entrenaron modelos nuevos.
+Las comparaciones corresponden a las mismas 127 imágenes de validación.
+Errores recurrentes: 7 RUSSET y 2 PICADURA en cuatro corridas.
+La recurrencia del error no confirma que la etiqueta original sea incorrecta.
+Comprobación de predicciones: cuatro CSV comprobados contra el consolidado.
+Fichas con estado distinto de pendiente: 0 de 9.
+Brecha TRAIN-VALIDATION: no ejecutada.
+El diagnóstico documental de la configuración histórica de semilla 42 no sustituye una validación independiente.
+No se consultaron TEST ni el grupo exploratorio 260423 para seleccionar modelos.
+
+Próximos pasos:
+1. Completar la revisión de las nueve imágenes con autorización.
+2. Ejecutar inferencia equivalente sobre TRAIN y VALIDATION cuando estén disponibles checkpoint y dataset.
+3. Cotejar pesos, configuración y preprocesamiento de la semilla histórica 42.
+4. Definir una evaluación nueva por fruto/lote, sin reutilizar TEST histórico.
+
+Archivo de respaldo: 7. resultados/sprint14_auditoria/

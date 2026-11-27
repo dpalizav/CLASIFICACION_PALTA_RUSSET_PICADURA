@@ -1,0 +1,6 @@
+actividad,estado,evidencia
+Estabilidad 2 modos x 3 semillas,verificado,01_resumen_estabilidad.csv
+Errores recurrentes,cuatro CSV comprobados contra el consolidado,02_casos_persistentes.csv
+Inspección de nueve casos,0/9 fichas con estado distinto de pendiente,03_ficha_revision_errores.csv
+Comparabilidad de configuraciones,auditoría documental,04_auditoria_configuraciones.csv
+Brecha TRAIN-VALIDATION equivalente,no ejecutada,05_brecha_inferencia_equivalente.csv (si se ejecutó)
