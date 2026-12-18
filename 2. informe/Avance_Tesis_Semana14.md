@@ -2,7 +2,7 @@
 
 **UNIDAD DE POSGRADO DE LA FACULTAD DE INGENIERÍA INDUSTRIAL Y DE SISTEMAS**
 
-**AVANCE DE TESIS DE MAESTRÍA — MODALIDAD PROFESIONALIZANTE**
+**AVANCE DE TESIS - SEMANA 14**
 
 **Título de trabajo:** Diferenciación de defectos superficiales RUSSET y lesiones visualmente compatibles con PICADURA en palta Hass mediante visión artificial y aprendizaje profundo.
 
@@ -33,13 +33,13 @@
 
 # Resumen provisional
 
-Se estudió una solución de visión artificial basada en ResNet50 para diferenciar dos categorías visuales de defectos superficiales de palta Hass: RUSSET y lesiones compatibles con PICADURA. El desarrollo utilizó archivos TIFF RGB compuestos de tres franjas de adquisición. Se organizó un manifiesto de trabajo con 529 archivos de entrenamiento, 127 de validación histórica y 43 de evaluación exploratoria previamente consultada. Se evaluaron cinco tasas de dropout (0.20, 0.25, 0.30, 0.35 y 0.40) mediante tres semillas, manteniendo fijo el ajuste fino de `conv5_block3`, la resolución de 384 × 768 y un batch de 2. El menor error balanceado promedio (BER) correspondió a dropout 0.25: 14.75 % frente a 16.18 % de la referencia histórica con dropout 0.35. Después se entrenó una variante con desenfoque leve y aleatorio en TRAIN, manteniendo dropout 0.25. Ante desenfoques sintéticos de σ=1 y σ=2, el BER promedio pasó de 25.37 % a 18.54 % y de 26.69 % a 21.13 %, respectivamente. En imágenes originales pasó de 14.75 % a 15.06 %. Se observaron mejoras de BER, pero subsisten omisiones de PICADURA, asociación entre fecha y etiqueta, reutilización de la validación y falta de prueba independiente por fruto. El sistema todavía no se ha integrado a una línea de procesamiento y su viabilidad operativa y económica no ha sido demostrada.
+Se evaluó un prototipo de visión artificial basado en ResNet50 para diferenciar RUSSET y lesiones visualmente compatibles con PICADURA en palta Hass. Se utilizaron TIFF RGB compuestos por tres franjas de adquisición: 529 archivos en TRAIN, 127 en validación histórica y 43 en exploración previa. Se compararon cinco tasas de dropout (0.20–0.40), con tres semillas, ajuste fino conv5_block3, resolución 384 × 768 y batch 2. Dropout 0.25 obtuvo el menor BER promedio (14.75 %) frente a 16.18 % de la referencia con dropout 0.35. Luego se incorporó desenfoque gaussiano leve únicamente durante el entrenamiento. En validación perturbada, el BER promedio pasó de 25.37 % a 18.54 % para σ=1 y de 26.69 % a 21.13 % para σ=2; en imágenes originales pasó de 14.75 % a 15.06 %. La intervención mejoró la robustez medida, pero persistieron omisiones de PICADURA, asociación entre fechas de captura y etiquetas, y falta de independencia verificada por fruto. La latencia y el impacto operativo aún no se han evaluado, por lo que la viabilidad de aplicación permanece pendiente.
 
 **Palabras clave:** palta Hass; clasificación de defectos; ResNet50; dropout; robustez; error balanceado.
 
 # Abstract (provisional)
 
-A ResNet50-based computer vision solution was investigated to distinguish two visual categories of Hass avocado surface defects: RUSSET and lesions visually compatible with insect-related punctures. The development dataset comprised composite RGB TIFF files containing three camera strips, with 529 training files, 127 historical validation files, and 43 previously explored files. Five dropout rates (0.20, 0.25, 0.30, 0.35, and 0.40) were assessed using three random seeds while keeping the `conv5_block3` fine-tuning scope, the 384 × 768 input size, and batch size 2 fixed. Dropout 0.25 achieved the lowest mean balanced error rate (BER), 14.75 %, compared with 16.18 % for the historical dropout-0.35 reference. A subsequent variant introduced mild randomized blur only during training. Under synthetic Gaussian blur at σ=1 and σ=2, mean BER decreased from 25.37 % to 18.54 % and from 26.69 % to 21.13 %, respectively. On original images, mean BER changed from 14.75 % to 15.06 %. These development results indicate increased robustness under the tested perturbations, but missed PICADURA cases, date-label confounding, repeated use of the same validation set, and the absence of an independent fruit-level evaluation remain unresolved. The prototype has not been deployed on a packing line, and operational or economic viability has not yet been demonstrated.
+A ResNet50-based computer vision prototype was evaluated to distinguish RUSSET from lesions visually compatible with insect punctures on Hass avocados. Composite RGB TIFF images containing three acquisition strips were used: 529 training files, 127 historical validation files, and 43 previously explored files. Five dropout rates (0.20–0.40) were compared using three random seeds, conv5_block3 fine-tuning, 384 × 768 input resolution, and batch size 2. Dropout 0.25 achieved the lowest mean balanced error rate (BER), 14.75 %, compared with 16.18 % for the dropout-0.35 reference. Mild Gaussian blur augmentation was then introduced during training only. On perturbed validation images, mean BER decreased from 25.37 % to 18.54 % at σ=1 and from 26.69 % to 21.13 % at σ=2; on original images it changed from 14.75 % to 15.06 %. The intervention improved measured robustness, but missed PICADURA cases, confounding between capture dates and labels, and unverified fruit-level independence remain. Inference latency and operational impact have not been assessed, so field viability remains undetermined.
 
 **Keywords:** Hass avocado; surface defect classification; ResNet50; dropout; robustness; balanced error rate.
 
@@ -71,27 +71,37 @@ El alcance actual está limitado a la clasificación binaria por archivo TIFF de
 
 ## 1.3 Formulación del problema
 
-**Problema general.** ¿En qué medida una configuración mejorada de visión artificial reduce la tasa de error balanceada al diferenciar RUSSET y lesiones compatibles con PICADURA en palta Hass, respecto de ResNet50 de referencia, sobre frutos independientes?
+### 1.3.1 Formulación del problema general
 
-**Problemas específicos.** (1) ¿Cómo varía el BER de ResNet50 ante diferentes tasas de dropout si se mantienen constantes las condiciones principales del entrenamiento? (2) ¿Qué diferencia de BER presenta una representación multivista de las tres franjas frente al procesamiento de la imagen TIFF compuesta? (3) ¿Qué cobertura de clasificación automática podría alcanzarse bajo un límite previamente definido de omisiones automáticas de PICADURA?
+¿Qué desempeño y qué limitaciones presenta un prototipo de visión artificial basado en aprendizaje profundo para diferenciar RUSSET y lesiones visualmente compatibles con PICADURA en palta Hass, considerando el error balanceado, la representación de las imágenes y las restricciones de clasificación automática?
 
-La formulación conserva la versión práctica de tres objetivos y BER primario. El notebook de matriz de la semana 12 incluyó una formulación anterior basada en F1 macro y fusión multivista; ambas versiones deben armonizarse con el docente antes de cerrar el documento definitivo.
+### 1.3.2 Formulación de los problemas específicos
+
+(1) ¿Cómo varía el error balanceado de ResNet50 entre distintas tasas de dropout, manteniendo constantes las condiciones principales del entrenamiento?
+
+(2) ¿Qué diferencia de error balanceado se observa al comparar el TIFF compuesto con la fusión multivista explícita de sus tres franjas sobre los mismos frutos?
+
+(3) ¿Qué cobertura de clasificación automática podría alcanzar el prototipo sin superar un límite de omisiones de PICADURA previamente definido?
+
+Esta versión de trabajo conserva tres problemas y tres objetivos específicos, con el error balanceado como indicador principal. La formulación anterior de la matriz de semana 12 utilizaba F1 macro como métrica central; la correspondencia entre ambas versiones debe acordarse con el docente antes de cerrar la tesis.
 
 ## 1.4 Objetivos
 
-**Objetivo general.** Cuantificar la reducción de la tasa de error balanceada de un clasificador de visión artificial mejorado respecto de ResNet50 de referencia, en la diferenciación de RUSSET y lesiones compatibles con PICADURA en palta Hass, sobre frutos independientes.
+### 1.4.1 Objetivo general
 
-**Objetivos específicos.**
+Evaluar el desempeño de un prototipo de visión artificial basado en aprendizaje profundo para diferenciar RUSSET y lesiones visualmente compatibles con PICADURA en palta Hass, mediante el error balanceado, la comparación de representaciones de imagen y la cobertura de decisiones automáticas sujeta a restricciones de omisión.
 
-1. Cuantificar la variación de la tasa de error balanceada de ResNet50 según la tasa de dropout, manteniendo constantes el alcance de ajuste fino, la resolución, el batch y las particiones de desarrollo.
-2. Medir la diferencia de la tasa de error balanceada entre el procesamiento de la imagen compuesta y la fusión multivista de las tres franjas, sobre las mismas imágenes por fruto.
-3. Determinar la cobertura de clasificación automática del prototipo bajo un límite predefinido de omisiones de PICADURA, sobre frutos independientes.
+### 1.4.2 Objetivos específicos
 
-**Estado:** el OE1 tiene resultados de desarrollo; OE2 y OE3 todavía requieren implementación, definición de criterios y evaluación. El experimento de desenfoque es complementario al análisis de robustez; no sustituye el contraste multivista.
+1. Cuantificar la variación del error balanceado (BER) y su estabilidad entre semillas según la tasa de dropout de ResNet50, manteniendo constantes el ajuste fino, la resolución, el tamaño de lote y las particiones de desarrollo.
+2. Comparar el error balanceado del procesamiento del TIFF compuesto con el de una arquitectura de fusión multivista de sus tres franjas, manteniendo la correspondencia por fruto y las mismas condiciones de evaluación.
+3. Determinar la cobertura de decisiones automáticas del prototipo bajo un límite máximo predefinido de omisiones de PICADURA y una política de derivación a revisión manual, mediante evaluación en frutos independientes.
+
+**Estado del avance.** El OE1 cuenta con una comparación descriptiva en datos de desarrollo. Los OE2 y OE3 están pendientes de implementación, definición de límites y evaluación. Las hipótesis de trabajo permanecen documentadas en la matriz de consistencia, sin constituir un capítulo independiente en esta plantilla. Las pruebas de robustez ante desenfoque son complementarias y no sustituyen la comparación multivista ni la evaluación de cobertura.
 
 ## 1.5 Metodología
 
-**Diseño.** Estudio aplicado y experimental de desarrollo de un clasificador supervisado con comparaciones controladas entre configuraciones. En las pruebas documentadas se mantiene ResNet50 con ajuste fino `conv5_block3`, entrada 384 × 768, batch 2 y semillas 123, 2026 y 31415. Se seleccionan checkpoints por pérdida en la validación original; las evaluaciones bajo desenfoque no eligen el checkpoint.
+**Diseño.** Estudio aplicado de desarrollo tecnológico con comparaciones experimentales controladas entre configuraciones de un clasificador supervisado. La metodología vincula el diagnóstico, la construcción del prototipo y su evaluación con los tres objetivos específicos. En las pruebas documentadas se mantiene ResNet50 con ajuste fino conv5_block3, entrada 384 × 768, batch 2 y semillas 123, 2026 y 31415. Se seleccionan checkpoints por pérdida en la validación original; las evaluaciones bajo desenfoque no eligen el checkpoint.
 
 **Datos e instrumentos.** Unidad de análisis operativa: archivo TIFF compuesto por fruto, que representa tres franjas de cámara. Para los entrenamientos recientes se utilizaron 529 TIFF de TRAIN; el balanceo D1 incorporó 55 copias fotométricas de RUSSET generadas en memoria, sin tratarse como frutos adicionales. Se utilizaron 127 TIFF de VALIDATION ya explorada; las etiquetas visuales y la identidad por fruto siguen pendientes de verificación independiente.
 
@@ -140,7 +150,7 @@ Se propone un prototipo que recibe un TIFF RGB compuesto, verifica y prepara su 
 
 **Flujo conceptual:** TIFF de fruto → lectura y ajuste 384 × 768 → ResNet50 con dropout configurado durante entrenamiento → probabilidades RUSSET/PICADURA → registro de predicción → futura revisión selectiva bajo límites de calidad.
 
-**Criterios de evaluación de desarrollo:** disminución del BER respecto de controles equivalentes; estabilidad entre semillas; registro de recall y omisiones de PICADURA; trazabilidad y reproducibilidad. Los criterios definitivos de aceptación en campo, cobertura mínima (`C_min`) y omisión máxima (`O_max`) aún requieren definición con el área de calidad.
+**Criterios de evaluación de desarrollo:** comparación del BER frente a controles equivalentes, informando mejoras y deterioros; estabilidad entre semillas; recall y omisiones de PICADURA; trazabilidad y reproducibilidad. Los criterios definitivos de aceptación en campo, cobertura mínima (C_min) y omisión máxima (O_max) aún requieren definición con el área de calidad.
 
 ## 3.2 Desarrollo de la propuesta de solución
 
@@ -182,6 +192,10 @@ En las tres semillas, el aumento redujo el BER bajo ambas intensidades de desenf
 La recuperación de RUSSET aumentó en las pruebas de estrés, pero el recall de PICADURA disminuyó en promedio. Esto impide presentar la nueva variante como solución operativa aprobada, aunque el BER conjunto haya mejorado.
 
 **Comparación de checkpoint de ejemplo (semilla 123).** En el control dropout 0.25, el BER fue 15.23 % con imagen original, 28.08 % ante σ=1 y 27.96 % ante σ=2. Con aumento de desenfoque fue 13.32 %, 17.59 % y 21.79 %, respectivamente. La comparación es descriptiva y no sustituye resultados agregados ni validación independiente.
+
+![BER promedio en imágenes originales y con desenfoque, antes y después del aumento de datos](../8.%20informe/figuras/semana14/nb_ber_robustez.png)
+
+*Figura de apoyo. BER promedio de control y aumento de desenfoque (127 TIFF; tres semillas).*
 
 ## 3.4 Discusión e interpretación de los resultados
 
