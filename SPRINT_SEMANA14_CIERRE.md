@@ -79,7 +79,7 @@ El aumento favoreció el recall de RUSSET, pero redujo en promedio el recall de 
 | Tablas consolidadas publicables | `8. informe/tablas/semana14/` | Tres CSV ligeros anexos |
 | Figuras de la entrega | `8. informe/figuras/semana14/` | Tres PNG anexos |
 | Presentación | `8. informe/Presentacion_Semana14_Ultimo_Sprint.pptx` | Generada para la entrega |
-| Avance profesionalizante opcional | `2. informe/Avance_Tesis_Profesionalizante_Semana14.docx` | Documento de trabajo |
+| Avance profesionalizante opcional | `2. informe/Avance_Tesis_Semana14.docx` | Documento de trabajo |
 
 No se duplican pesos `.h5`, TIFF o registros sensibles. Los CSV consolidados publicados proceden exclusivamente de los archivos fuente y conservan valores numéricos sin redondeo.
 

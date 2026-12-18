@@ -11,8 +11,8 @@ Este paquete **no sustituye** el proyecto `PROYECTO_TI_2`. Conserva la estructur
 - `SPRINT_SEMANA14_CIERRE.md`: historia técnica, protocolo, resultados, limitaciones y pendientes.
 - `8. informe/Presentacion_Semana14_Ultimo_Sprint.pptx`: diapositivas editables, con notas para exponer.
 - `8. informe/Presentacion_Semana14_Ultimo_Sprint.pdf`: copia para abrir sin PowerPoint.
-- `2. informe/Avance_Tesis_Profesionalizante_Semana14.docx`: documento Word en estructura de tesis profesionalizante.
-- `2. informe/Avance_Tesis_Profesionalizante_Semana14.md`: versión Markdown editable en VS Code.
+- `2. informe/Avance_Tesis_Semana14.docx`: documento Word en estructura de tesis profesionalizante.
+- `2. informe/Avance_Tesis_Semana14.md`: versión Markdown editable en VS Code.
 - `8. informe/figuras/semana14/`: figuras del experimento.
 - `8. informe/tablas/semana14/`: CSV consolidados, tres semillas por condición.
 
@@ -25,7 +25,7 @@ Este paquete **no sustituye** el proyecto `PROYECTO_TI_2`. Conserva la estructur
 
 ```bash
 git add -- SPRINT_SEMANA14_CIERRE.md README_ENTREGA_SEMANA14.md
-git add -- '2. informe/Avance_Tesis_Profesionalizante_Semana14.docx' '2. informe/Avance_Tesis_Profesionalizante_Semana14.md'
+git add -- '2. informe/Avance_Tesis_Semana14.docx' '2. informe/Avance_Tesis_Semana14.md'
 git add -- '8. informe/Presentacion_Semana14_Ultimo_Sprint.pptx' '8. informe/Presentacion_Semana14_Ultimo_Sprint.pdf'
 git add -- '8. informe/figuras/semana14/' '8. informe/tablas/semana14/'
 git diff --cached --stat
